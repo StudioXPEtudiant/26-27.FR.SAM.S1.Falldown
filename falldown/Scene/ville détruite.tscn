@@ -265,16 +265,16 @@ transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, -12, 0, 655.469)
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.671341, -0.245426, -0.699334, -0.169962, -0.969415, 0.17705, -0.721398, -8.9781e-07, -0.692521, 153.162, 129.42, 0)
 
-[node name="Sketchfab_Scene2" parent="." instance=ExtResource("2_bvwf3")]
+[node name="PERSO" parent="." instance=ExtResource("2_bvwf3")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -187.491, 1.49694, 0)
 moveSpeed = 25.0
 
-[node name="CameraPivot" type="Node3D" parent="Sketchfab_Scene2" node_paths=PackedStringArray("target")]
+[node name="CameraPivot" type="Node3D" parent="PERSO" node_paths=PackedStringArray("target")]
 transform = Transform3D(1, 0, 0, 0, 1, -4.37114e-08, 0, 4.37114e-08, 1, 0, 0, 0)
 script = ExtResource("3_xanjx")
 target = NodePath("..")
 
-[node name="Camera3D" type="Camera3D" parent="Sketchfab_Scene2/CameraPivot"]
+[node name="Camera3D" type="Camera3D" parent="PERSO/CameraPivot"]
 transform = Transform3D(-1, -0.00068068, -0.000182474, -0.000680724, 0.866025, 0.5, -0.000182312, 0.5, -0.866026, 0, 3, -6)
 
 [node name="batiment" type="Node3D" parent="."]
@@ -390,12 +390,12 @@ shape = SubResource("BoxShape3D_4njjd")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="teleport zone"]
 mesh = SubResource("BoxMesh_gnjqh")
 
-[node name="Sketchfab_Scene4" parent="." instance=ExtResource("6_inqag")]
+[node name="ennemi" parent="." instance=ExtResource("6_inqag")]
 transform = Transform3D(-5.24537e-10, 0, -0.012, 0, 0.012, 0, 0.012, 0, -5.24537e-10, -181.36, 0.0999999, -1.51064)
 
 [node name="cinematic" type="Area3D" parent="."]
-transform = Transform3D(8, 0, 0, 0, -3.49691e-07, -8, 0, 8, -3.49691e-07, -115.239, 0, 56.4869)
+transform = Transform3D(8, 0, 0, 0, -3.49691e-07, -8, 0, 8, -3.49691e-07, -93.2181, 0, -0.839188)
 script = ExtResource("7_qdkqs")
 
-[node name="Node" type="Node" parent="."]
+[node name="HP" type="Node" parent="."]
 script = ExtResource("8_gduqm")
