@@ -1,6 +1,5 @@
 extends Node
 
-
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	pass # Replace with function body.
@@ -11,6 +10,8 @@ func _process(delta):
 	pass
 
 
-func _on_body_entered(body):
-	
+func _on_body_entered (body):
+	var hp : HP_Counter
+	hp = body.find_child("HP_Counter")
+	hp.Decrement()
 	pass # Replace with function body.
