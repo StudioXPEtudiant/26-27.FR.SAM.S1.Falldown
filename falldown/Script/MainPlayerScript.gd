@@ -94,6 +94,3 @@ func _physics_process(delta):
 func _on_attack_area_3d_body_entered(body):
 	pass # Replace with function body.
 
-
-func _on_attack_area_3d_body_entered(body):
-	pass # Replace with function body.
