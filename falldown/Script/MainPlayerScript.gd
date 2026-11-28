@@ -4,6 +4,7 @@ class_name MainPlayerScript
 
 @onready var camera: Camera3D = get_node_or_null("CameraPivot/Camera3D")
 @export var moveSpeed:float = 5
+@export var sprintSpeed: float = 8.0
 @export var numPlayer:int = 1
 @export var jumpPrecision:float = 1
 @export var jump_velocity: float = 6.0
@@ -72,8 +73,13 @@ func _physics_process(delta):
  		)
 
 	# Déplacement
-	velocity.x = direction.x * moveSpeed
-	velocity.z = direction.z * moveSpeed
+	var current_speed = moveSpeed
+
+	if Input.is_action_pressed("Sprint"):
+		current_speed = sprintSpeed
+
+	velocity.x = direction.x * current_speed
+	velocity.z = direction.z * current_speed
 
 # Saut et gravité
 	if is_on_floor():

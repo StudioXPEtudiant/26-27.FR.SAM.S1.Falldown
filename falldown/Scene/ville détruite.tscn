@@ -1,4 +1,4 @@
-[gd_scene load_steps=35 format=3 uid="uid://ciwg5d6dbfdjw"]
+[gd_scene load_steps=34 format=3 uid="uid://ciwg5d6dbfdjw"]
 
 [ext_resource type="PackedScene" uid="uid://dqmne28v3p6hn" path="res://model 3D/ruined_buildings_pack_-_free_download.glb" id="1_1d6yg"]
 [ext_resource type="PackedScene" uid="uid://dj3q5qg54ajud" path="res://Scene/personnage.tscn" id="2_bvwf3"]
@@ -7,7 +7,6 @@
 [ext_resource type="Script" path="res://Script/teleport zone.gd" id="5_12r51"]
 [ext_resource type="PackedScene" uid="uid://bk7k5gwbqq8ot" path="res://Scene/Ennemie.tscn" id="6_inqag"]
 [ext_resource type="Script" path="res://Script/cinematic.gd" id="7_qdkqs"]
-[ext_resource type="Script" path="res://Script/HP.gd" id="8_gduqm"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_fyhge"]
 
@@ -267,7 +266,7 @@ transform = Transform3D(0.671341, -0.245426, -0.699334, -0.169962, -0.969415, 0.
 
 [node name="PERSO" parent="." instance=ExtResource("2_bvwf3")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -187.491, 1.49694, 0)
-moveSpeed = 25.0
+sprintSpeed = 25.0
 jump_velocity = 8.0
 
 [node name="CameraPivot" type="Node3D" parent="PERSO" node_paths=PackedStringArray("target")]
@@ -397,6 +396,3 @@ transform = Transform3D(-5.24537e-10, 0, -0.012, 0, 0.012, 0, 0.012, 0, -5.24537
 [node name="cinematic" type="Area3D" parent="."]
 transform = Transform3D(8, 0, 0, 0, -3.49691e-07, -8, 0, 8, -3.49691e-07, -93.2181, 0, -0.839188)
 script = ExtResource("7_qdkqs")
-
-[node name="HP" type="Node" parent="."]
-script = ExtResource("8_gduqm")
