@@ -6,6 +6,7 @@ class_name MainPlayerScript
 @export var moveSpeed:float = 5
 @export var numPlayer:int = 1
 @export var jumpPrecision:float = 1
+@export var jump_velocity: float = 6.0
 
 var externalImpulse:Vector3
 
@@ -74,12 +75,17 @@ func _physics_process(delta):
 	velocity.x = direction.x * moveSpeed
 	velocity.z = direction.z * moveSpeed
 
-	# Gravité
-	if not is_on_floor():
+# Saut et gravité
+	if is_on_floor():
+
+		if Input.is_action_just_pressed("Jump"):
+			velocity.y = jump_velocity
+		else:
+			velocity.y = 0
+
+	else:
 		velocity.y -= ProjectSettings.get_setting(
 			"physics/3d/default_gravity"
-		) * delta
-	else:
-		velocity.y = 0
+	) * delta
 
 	move_and_slide()
