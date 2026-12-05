@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://dj3q5qg54ajud"]
+[gd_scene load_steps=20 format=3 uid="uid://dj3q5qg54ajud"]
 
 [ext_resource type="Script" path="res://Script/MainPlayerScript.gd" id="1_xwuu1"]
 [ext_resource type="Texture2D" uid="uid://s8v4pyyfhjdg" path="res://model 3D/humanoid-robot_0 (2).jpg" id="2_yb6me"]
@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://cs6n82mgp30qf" path="res://model 3D/humanoid-robot_6 (2).png" id="8_ho8aq"]
 [ext_resource type="Script" path="res://Script/Hurt.gd" id="9_cokks"]
 [ext_resource type="Script" path="res://Script/Counter.gd" id="10_duhd5"]
+[ext_resource type="Script" path="res://Script/xp_action_listener.gd" id="11_mylca"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ktq2c"]
 resource_name = "body"
@@ -164,12 +165,21 @@ shape = SubResource("CapsuleShape3D_s0riy")
 [node name="Area3DAttack" type="Area3D" parent="."]
 script = ExtResource("9_cokks")
 
-[node name="CollisionShapeAttack" type="CollisionShape3D" parent="Area3DAttack"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3DAttack"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.328201, 0)
 shape = SubResource("CylinderShape3D_0a24l")
+
+[node name="AttackManager" type="Node3D" parent="."]
+
+[node name="Timer" type="Timer" parent="AttackManager"]
 
 [node name="HP_Counter" type="Node" parent="."]
 script = ExtResource("10_duhd5")
 value = 3
 
+[node name="Attack_ActionListener" type="Node3D" parent="."]
+script = ExtResource("11_mylca")
+
 [connection signal="body_entered" from="Area3DAttack" to="Area3DAttack" method="_on_body_entered"]
+[connection signal="action_just_pressed" from="Attack_ActionListener" to="AttackManager/Timer" method="start"]
+[connection signal="action_just_pressed" from="Attack_ActionListener" to="Area3DAttack/CollisionShape3D" method="set_disabled" binds= [false]]
