@@ -1,16 +1,21 @@
 extends Node3D
 
+
 @export var target: Node3D
 @export var cameraSpeed: float = 2.0
 @export var followHeight: float = 1.5
 @export var mouseSensitivity: float = 0.005
 
 var yaw: float = 0.0
-var pitch: float = deg_to_rad(-15.0)
+var pitch: float = deg_to_rad(-20.0)
 var dragging_mouse: bool = false
 
 
 func _ready():
+	var spring_arm = get_node_or_null("SpringArm3D")
+
+	if spring_arm != null and target is CollisionObject3D:
+		spring_arm.add_excluded_object(target.get_rid())
 	top_level = true
 
 	yaw = global_rotation.y
