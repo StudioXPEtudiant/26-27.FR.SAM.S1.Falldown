@@ -2,7 +2,7 @@ extends CharacterBody3D
 
 class_name MainPlayerScript
 
-@onready var camera: Camera3D = get_node_or_null("CameraPivot/Camera3D")
+@onready var camera: Camera3D = get_node_or_null("CameraPivot/SpringArm3D/Camera3D")
 @export var moveSpeed:float = 5
 @export var sprintSpeed: float = 8.0
 @export var numPlayer:int = 1
