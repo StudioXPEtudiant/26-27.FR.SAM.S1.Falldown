@@ -11,7 +11,5 @@ func _process(delta):
 
 
 func _on_body_entered (body):
-	var hp : HP_Counter
-	hp = body.find_child("HP_Counter")
-	hp.Decrement()
-	pass # Replace with function body.
+	if body.is_in_group("Ennemie"):
+		$"../HP_Counter".Decrement()
