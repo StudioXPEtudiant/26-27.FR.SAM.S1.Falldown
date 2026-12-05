@@ -6,11 +6,17 @@ extends Node3D
 @export var mouseSensitivity: float = 0.005
 
 var yaw: float = 0.0
-var pitch: float = deg_to_rad(-15.0)
+var pitch: float = deg_to_rad(-20.0)
 var dragging_mouse: bool = false
 
 
 func _ready():
+	var spring_arm = get_node_or_null("SpringArm3D")
+
+	var player_collision = target as CollisionObject3D
+
+	if spring_arm != null and player_collision != null:
+		spring_arm.add_excluded_object(player_collision.get_rid())
 	top_level = true
 
 	yaw = global_rotation.y
