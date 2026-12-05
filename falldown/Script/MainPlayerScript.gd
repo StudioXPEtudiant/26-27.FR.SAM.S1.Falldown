@@ -7,7 +7,7 @@ class_name MainPlayerScript
 @export var sprintSpeed: float = 8.0
 @export var numPlayer:int = 1
 @export var jumpPrecision:float = 1
-@export var jump_velocity: float = 6.0
+@export var jump_velocity: float = 4.5
 
 var externalImpulse:Vector3
 
