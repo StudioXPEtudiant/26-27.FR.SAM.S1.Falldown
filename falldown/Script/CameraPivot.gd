@@ -16,6 +16,12 @@ var dragging_mouse: bool = false
 
 
 func _ready():
+	var spring_arm = get_node_or_null("SpringArm3D")
+
+	var player_collision = target as CollisionObject3D
+
+	if spring_arm != null and player_collision != null:
+		spring_arm.add_excluded_object(player_collision.get_rid())
 	top_level = true
 
 	if target != null:
