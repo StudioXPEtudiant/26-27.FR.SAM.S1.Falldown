@@ -157,7 +157,7 @@ mesh = SubResource("ArrayMesh_fvjm8")
 skeleton = NodePath("")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.75, 0, -0.0226372, -0.0203638)
+transform = Transform3D(1.2, 0, 0, 0, 1, 0, 0, 0, 0.75, 0, -0.0226372, -0.0203638)
 shape = SubResource("CapsuleShape3D_s0riy")
 
 [node name="Area3DAttack" type="Area3D" parent="."]
