@@ -86,7 +86,7 @@ mesh = SubResource("ArrayMesh_s1jtd")
 skeleton = NodePath("")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-transform = Transform3D(100, 0, 0, 0, 125, 1.45519e-12, 0, -4.54747e-12, 40, 0, 105.563, 10.045)
+transform = Transform3D(100, 0, 0, 0, 125, 2.54658e-12, 0, -4.54747e-12, 70, 0, 105.563, 10.045)
 shape = SubResource("CapsuleShape3D_mee26")
 
 [node name="Attack_Area3D" type="Area3D" parent="." groups=["Ennemie"]]
