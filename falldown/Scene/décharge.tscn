@@ -19,7 +19,7 @@ size = Vector3(10, 10, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_q68r2"]
 size = Vector3(10, 10, 1)
 
-[node name="Node3D" type="Node3D"]
+[node name="Node3D2" type="Node3D"]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="."]
 
@@ -53,5 +53,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80.2879, 5.01625, 55.4598)
 shape = SubResource("BoxShape3D_oawrr")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 mesh = SubResource("BoxMesh_q68r2")
